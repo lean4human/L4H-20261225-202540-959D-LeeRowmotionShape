@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unrestricted question may include the empty diagram.",
+      "clause": "diagram",
+      "conclusion": "The invariant examines only cells included in the input lower set.",
+      "definitions": "The diagram is a lower set of cells in the product of two natural orders.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "No shifted, skew or colored diagram is assumed.",
+      "nonvacuity": "One cell and the empty diagram both fit the model.",
+      "quantifiers": "All diagrams in the corresponding claim are ordinary finite Young diagrams.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set passes vacuously and repeated cells are excluded.",
+      "clause": "antichains",
+      "conclusion": "Every antichain appears exactly once in the input enumeration.",
+      "definitions": "The powerset filter allows comparable pairs only when their cells are equal.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "The order is the product order within the input diagram.",
+      "nonvacuity": "The singleton of any present cell and the empty set both qualify.",
+      "quantifiers": "All subsets of the cells are available for testing pairwise incomparability.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty antichain maps to the minimal cells of the whole diagram.",
+      "clause": "step",
+      "conclusion": "The result is the correct rowmotion image in Joseph Definition 2.4.",
+      "definitions": "It takes all minimal elements outside the lower closure of the antichain.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "Every candidate cell comes from the original diagram.",
+      "nonvacuity": "On one cell, the empty set and singleton alternate under the rule.",
+      "quantifiers": "The map operates on any antichain of the fixed diagram.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero iteration contributes the starting antichain and deduplication removes repeats.",
+      "clause": "orbit",
+      "conclusion": "Every reached antichain occurs once in the orbit set.",
+      "definitions": "The orbit is the set of iterates of the bijection acting on antichains.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "The iterate and input use the same fixed diagram.",
+      "nonvacuity": "The empty diagram yields one singleton orbit of the empty antichain.",
+      "quantifiers": "Every finite natural iterate contributes its reached antichain.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty antichain contributes a constant term with exponent zero.",
+      "clause": "polynomial",
+      "conclusion": "The multiset of exponents determines the ordinary polynomial in one variable.",
+      "definitions": "The exponent is cardinality of the antichain, with each coefficient counting occurrences.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "The coefficient domain is the natural numbers, so equal exponents accumulate.",
+      "nonvacuity": "The orbit of the one-cell diagram contributes one constant term and one linear term.",
+      "quantifiers": "One exponent contribution is recorded for each antichain in the orbit.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Starting at different points of the same orbit contributes only one entry.",
+      "clause": "bag",
+      "conclusion": "Multiplicity of identical polynomials from separate orbits is retained.",
+      "definitions": "First remove repeated orbit sets, then map each orbit set to its exponent multiset.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "Repeated polynomial values may arise from distinct orbits.",
+      "nonvacuity": "Equal orbit-polynomial values at different orbits are representable without collapsing them.",
+      "quantifiers": "Every distinct orbit contributes one entry at the outer multiset level.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-conjugate diagrams count as singletons under the involution.",
+      "clause": "transpose",
+      "conclusion": "The claimed implication permits equality or equality after transpose.",
+      "definitions": "The involution swaps both natural coordinates, exchanging rows and columns.",
+      "dependencies": "The ordinary Young diagram model is from the pinned Mathlib source and the rowmotion map from Joseph Definition 2.4.",
+      "hypotheses": "The premise compares their full orbit-polynomial multisets.",
+      "nonvacuity": "A shape and its transpose give equality of orbit bags by coordinate interchange.",
+      "quantifiers": "Compare two arbitrary diagrams, with size conditions only in the finite case.",
+      "scope_and_credit": "Tony Lee states this clause in the fixed revision; the motivating Tamari theorem concerns a fixed lattice path.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b69ca4c3cbcb5986d39e05592287c5f32898dfbdeaf06b4027b4d54f4104f46b",
+  "repository": "lean4human/L4H-20261225-202540-959D-LeeRowmotionShape",
+  "reviewer_operation": "site-review-Fj_ZTTPOBquliApfrmwVn1W6ibhYbQ-5SVDx-FIcQQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper on antichain toggling defines the exact map and explains its bijectivity. Iteration reaches each member of an orbit, including the starting antichain at iterate zero. Deduplication of orbit sets and later mapping to multisets preserve repeats from distinct orbits. Polynomials have nonnegative integer coefficients and are identified by their exponent multiplicities. Coordinate interchange is Mathlib transpose. The empty diagram gives a single orbit with one antichain of size zero. The target agrees in both languages. The variable diagram can change shape. Equal orbit polynomials and their multiplicities give a finer invariant than orbit lengths and orbit degree totals. A classification under that invariant establishes what can be recovered up to transpose.",
+  "source_digest": "2eb86f88bd2f4c9c6fc4f6eb9bfd21877d61fe863886920bca219861568b315b",
+  "target_id": "proposition"
+}
